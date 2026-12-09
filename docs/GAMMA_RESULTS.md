@@ -15,8 +15,8 @@ the ML layer.
 
 ## In one line
 
-Gamma/theta does track concentration, but **the other way round**: within a person,
-more gamma means *less* concentration. Med-EEG missed it because its labels were
+Gamma/theta does track meditation depth, but **the other way round**: within a person,
+more gamma means *shallower* meditation. Med-EEG missed it because its labels were
 misaligned. In a second lab (ds008836) the slope has the same sign but is not
 significant, so the finding is **not replicated**.
 
@@ -24,7 +24,7 @@ significant, so the finding is **not replicated**.
 
 | | Claim | Result | p | Holm p |
 |---|---|---|---|---|
-| G1 | ratio tracks concentration | **β = −0.077** per within-session SD (95% CI −0.126 to −0.029) | 0.002 | **0.008** |
+| G1 | ratio tracks depth (Q1) | **β = −0.077** per within-session SD (95% CI −0.126 to −0.029) | 0.002 | **0.008** |
 | G2 | midline theta rises with mind wandering | β = −0.049 (−0.095 to −0.003), wrong sign | 0.036 | 0.106 |
 | G3 | the ratio works differently in experts | ratio × novice β = −0.077 (−0.231 to 0.076) | 0.32 | 0.64 |
 | G4 | A + gamma beats A (within-subject AUC) | 0.599 vs 0.597 | 0.57 | 0.64 |
@@ -50,7 +50,7 @@ Probably not, though it can't be ruled out completely.
 
 - Within a person, the ratio and the muscle meter correlate moderately (median
   ρ = 0.28).
-- The muscle meter doesn't predict concentration, and adding it doesn't move the ratio
+- The muscle meter doesn't predict depth, and adding it doesn't move the ratio
   effect.
 
 ## The label bug, isolated
@@ -61,21 +61,21 @@ the n-th response trigger counts as question n, so a zero answer shifts the rest
 | | true labels (logs) | Med-EEG's positional labels |
 |---|---|---|
 | G1 ratio | **−0.077, p = 0.002** | −0.018, p = 0.42 |
-| time on task → concentration | −0.020, p = 0.43 | **+0.070, p = 0.003** |
+| time on task → depth | −0.020, p = 0.43 | **+0.070, p = 0.003** |
 | G3 ratio × group | p = 0.32 | p = 0.064, experts steeper |
 
 Two of Med-EEG's findings follow the labels rather than the EEG:
-- its concentration null;
-- its "concentration rises over a session" (p = 0.0004 there).
+- its depth null;
+- its "depth rises over a session" (p = 0.0004 there).
 
 ## Exploratory (added after unblinding)
 
 The ratio is split into its parts, both at Fz + Pz:
-- **Concentration:** gamma β = −0.088 (p = 0.0004), theta β = +0.037 (p = 0.14).
+- **Depth:** gamma β = −0.088 (p = 0.0004), theta β = +0.037 (p = 0.14).
 - **Mind wandering:** gamma β = +0.051 (p = 0.03), theta β = −0.047 (p = 0.04).
 
-The ratio's effect comes from gamma. Within a session, the 10 s before a lower-focus
-answer carry more 30–45 Hz power.
+The ratio's effect comes from gamma. Within a session, the 10 s before a shallower
+depth rating carry more 30–45 Hz power.
 
 ## Personalisation
 
@@ -107,7 +107,7 @@ Prediction committed before the run (c9d7bbf): a negative ratio slope on depth.
   (−0.077) sits inside this CI, so the two datasets don't contradict each other. This
   one just can't confirm the effect.
 - **The gamma part does not carry over** (+0.011).
-- **The scales differ:** depth "since the last report" (1–5) vs concentration "right
+- **The scales differ:** depth "since the last report" (1–5) vs depth "right
   now" (0–3).
 - **Depth rises over a block.**
 - **Bug fixed on the way:** one block's aux channels end on a single NaN sample, which
@@ -151,7 +151,7 @@ settings, leave-one-subject-out, the same 485 probes. Table: `eegnet_kaggle.csv`
   - Theta doesn't rise with attentional failure.
   - Personalisation didn't help.
 - **The real effect:** a moment-to-moment, within-person, negative link between gamma
-  and concentration. Med-EEG's label bug hid it. It holds in one dataset, and the
+  and meditation depth. Med-EEG's label bug hid it. It holds in one dataset, and the
   second lab doesn't confirm it. Treat it as a lead, not a biomarker.
 - **Expertise is still sex.**
 - **EEGNet** scores at chance with or without gamma (0.49 and 0.47).

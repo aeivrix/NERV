@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Can your brain tell you it's drifting? · NERV</title>
-<meta name="description" content="An EEG meditation study, re-tested: does the brain's reaction to a voice probe give away the answer, and does gamma track concentration?">
+<meta name="description" content="An EEG meditation study, re-tested: does the brain's reaction to a voice probe give away the answer, and does gamma track meditation depth?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..500,0..100,0..1&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -202,7 +202,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   <p>That's exactly what <a href="https://openneuro.org/datasets/ds001787">OpenNeuro ds001787</a> did. 24 meditators sat with 64 <abbr tabindex="0" data-tip="Electroencephalography: tiny voltages from electrodes on the scalp, 256 samples a second here">EEG</abbr> electrodes on their heads while a recorded voice cut in every 30 to 90 seconds and asked three questions. NERV takes those recordings and asks two things of them:</p>
   <ol>
     <li>Does the brain's <em>reaction</em> to the voice give away the answer, in the second before the person replies?</li>
-    <li>Do gamma and theta rhythms track how focused someone is, as an earlier project, Med-EEG, claimed?</li>
+    <li>Do gamma and theta rhythms track meditation depth, as an earlier project, Med-EEG, claimed?</li>
   </ol>
   <p>The main tests below were <abbr tabindex="0" data-tip="Committed before any model saw real labels, so the commit date is the timestamp">frozen in git</abbr> before they saw a real label, and anything added later is marked exploratory. Where something didn't work, it's reported as not working.</p>
 
@@ -297,12 +297,12 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   <p>Med-EEG's abstract made a tidy claim: <abbr tabindex="0" data-tip="Fast brain rhythm, 30–45 Hz; also where muscle noise lives">more gamma</abbr> (30–45 Hz) relative to <abbr tabindex="0" data-tip="Slow brain rhythm, 4–8 Hz, often linked to drowsiness and mind wandering">theta</abbr> (4–8 Hz) means deeper, more focused meditation, and theta rises when attention fails. NERV re-tested it with the correct labels and a pipeline that keeps gamma, using Med-EEG's own definitions, with four tests decided in advance.</p>
   <table>
     <tr><th>Claim</th><th>Result</th><th><abbr tabindex="0" data-tip="p-value corrected for running four tests at once (Holm method)">Holm p</abbr></th></tr>
-    <tr><td>gamma/theta tracks concentration</td><td class="n"><abbr tabindex="0" data-tip="Change in the 0–3 rating per standard deviation of the ratio, within a session">β</abbr> = −0.077</td><td class="n">0.008</td></tr>
+    <tr><td>gamma/theta tracks meditation depth</td><td class="n"><abbr tabindex="0" data-tip="Change in the 0–3 rating per standard deviation of the ratio, within a session">β</abbr> = −0.077</td><td class="n">0.008</td></tr>
     <tr><td>theta rises with wandering</td><td class="n">β = −0.049</td><td class="n">0.106</td></tr>
     <tr><td>the ratio differs in experts</td><td class="n">p = 0.32</td><td class="n">0.64</td></tr>
     <tr><td>gamma improves the classifier</td><td class="n">0.599 vs 0.597</td><td class="n">0.64</td></tr>
   </table>
-  <p>The first one is real, and it points the <em>wrong way</em>. Within a person, a higher gamma/theta ratio in the 10 seconds before a probe goes with <em>lower</em> self-rated concentration. Split into its parts, the effect is carried by gamma (β = −0.088, p = 0.0004, exploratory). Theta doesn't rise with wandering either; if anything it falls.</p>
+  <p>The first one is real, and it points the <em>wrong way</em>. Within a person, a higher gamma/theta ratio in the 10 seconds before a probe goes with <em>shallower</em> self-rated meditation depth. Split into its parts, the effect is carried by gamma (β = −0.088, p = 0.0004, exploratory). Theta doesn't rise with wandering either; if anything it falls.</p>
   <p>The two-number biomarker on its own scores 0.554, below the full 64-channel model's 0.597. And fitting a model to someone's own first half of probes didn't beat the general model (0.608 vs 0.613).</p>
 
   <div class="aside">
@@ -315,10 +315,10 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   <p>Same EEG, same probes, same model. The only change is swapping the true labels for the positional ones Med-EEG read from <code>events.tsv</code>:</p>
   <table>
     <tr><th></th><th>true labels</th><th>positional labels</th></tr>
-    <tr><td>gamma/theta → concentration</td><td class="n">−0.077, p = 0.002</td><td class="n">−0.018, p = 0.42</td></tr>
-    <tr><td>time on task → concentration</td><td class="n">−0.020, p = 0.43</td><td class="n">+0.070, p = 0.003</td></tr>
+    <tr><td>gamma/theta → depth</td><td class="n">−0.077, p = 0.002</td><td class="n">−0.018, p = 0.42</td></tr>
+    <tr><td>time on task → depth</td><td class="n">−0.020, p = 0.43</td><td class="n">+0.070, p = 0.003</td></tr>
   </table>
-  <p>The bug erased the real effect and invented a fake one: "concentration rises over a session" exists only in the shifted labels.</p>
+  <p>The bug erased the real effect and invented a fake one: "depth rises over a session" exists only in the shifted labels.</p>
 
   <h3 id="second">A Second Lab</h3>
   <p>Before running it, I committed a prediction: in <a href="https://openneuro.org/datasets/ds008836">ds008836</a>, Vipassana meditators rating their depth from 1 to 5 (537 prompts from 36 people), the slope should be negative too. It came out at −0.049 (<abbr tabindex="0" data-tip="95% confidence interval: the range the true slope plausibly sits in">95% CI</abbr> −0.131 to 0.033, p = 0.24), still negative with real <abbr tabindex="0" data-tip="Electromyography: electrodes that record muscle activity directly">EMG</abbr> electrodes as a control.</p>
@@ -370,7 +370,7 @@ X, y, groups = d[<span class="s">"pre"</span>], d[<span class="s">"y"</span>], d
   <ul>
     <li>The brain's reaction to a voice probe doesn't reveal the answer, in two labs.</li>
     <li>The 10 seconds before the probe carry a weak, fragile clue (0.60).</li>
-    <li>Gamma does track concentration, but the other way round, and only in one dataset so far.</li>
+    <li>Gamma does track meditation depth, but the other way round, and only in one dataset so far.</li>
     <li>A label bug in <code>events.tsv</code> hid that effect and faked another.</li>
     <li>"Expert" EEG decoders in this dataset mostly read sex.</li>
   </ul>

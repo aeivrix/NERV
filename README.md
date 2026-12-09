@@ -16,7 +16,7 @@ During meditation, a recorded voice interrupts every 30–90 s and asks people t
 their depth, mind wandering and drowsiness. NERV uses those recordings
 ([OpenNeuro ds001787](https://openneuro.org/datasets/ds001787)) to ask two things:
 
-1. Do gamma and theta track how focused someone is, as Med-EEG claimed?
+1. Do gamma and theta track meditation depth, as Med-EEG claimed?
    ([why](docs/GAMMA_PLAN.md#why))
 2. Does the brain's *reaction* to the voice give away the answer, in the second before
    the person replies?
@@ -30,8 +30,8 @@ of any session through the mind-wandering meter.
 
 ## What it found
 
-- **Gamma tracks concentration, the other way round.** Within a person, more gamma in
-  the 10 s before a probe means *less* concentration (β = −0.077 per SD, Holm p = 0.008).
+- **Gamma tracks meditation depth, the other way round.** Within a person, more gamma in
+  the 10 s before a probe means *shallower* meditation (β = −0.077 per SD, Holm p = 0.008).
   Muscle controls don't move it. Med-EEG missed it because its labels were misaligned:
   with its positional labels the same test gives −0.018 (p = 0.42).
   [GAMMA_RESULTS.md](docs/GAMMA_RESULTS.md)

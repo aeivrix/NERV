@@ -29,10 +29,11 @@ If EEG could tell mind wandering from focused meditation, you could:
   to the probe itself. The closest work uses separate task tones
   ([Braboszcz & Delorme 2011](https://doi.org/10.1016/j.neuroimage.2010.10.008);
   [Dong et al. 2021](https://doi.org/10.1371/journal.pone.0251490)).
-- **ML papers on meditation EEG** report high accuracies, e.g.
-  [Dadhich et al. 2024](https://doi.org/10.1016/j.health.2023.100286) (92.4%, 10-fold CV)
-  and [NeuroState 2026](https://doi.org/10.56578/ataiml050401). When folds don't split by
-  person, one person's data lands in both train and test and inflates the score. The full
+- **ML papers on ds001787 report 92–98% accuracy for expert vs novice**
+  ([Dadhich et al. 2024](https://doi.org/10.1016/j.health.2023.100286), which calls the
+  novice group "mind wandering"; [NeuroState 2026](https://doi.org/10.56578/ataiml050401)).
+  Both split short segments, not people, so one person's data lands in both train and
+  test. With 24 people that mostly measures recognising individuals. The full
   review, with every DOI checked, is in [LITERATURE.md](../docs/LITERATURE.md).
 
 ## Objectives

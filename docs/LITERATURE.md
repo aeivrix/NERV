@@ -1,7 +1,7 @@
 # Literature review and objectives
 
 Every DOI below was resolved on Crossref on 2026-12-09, and authors, title, journal and year
-were checked against it. "Relevance" says only what the title, the abstract or our own
+were checked against it. The two ds001787 ML papers in section 3 were read in full. "Relevance" says only what the title, the abstract or our own
 docs support; where we haven't read the full text, it says so.
 
 ## 1. Mind wandering: what it is and how it's measured
@@ -25,7 +25,7 @@ docs support; where we haven't read the full text, it says so.
 
 | Paper | Set-up | Note |
 |---|---|---|
-| Dadhich et al. 2024, *Healthcare Analytics* 5, [doi:10.1016/j.health.2023.100286](https://doi.org/10.1016/j.health.2023.100286) | Wavelet sub-band statistics + ensemble trees; "detect MW subjects", 10-fold CV, 92.4% accuracy (abstract) | The abstract doesn't name the dataset or say whether folds split by person. Splits that put one person in both train and test inflate accuracy. Full text still to check. PLAN.md cited this DOI as "Islam & Tabassum"; that was wrong |
+| Dadhich et al. 2024, *Healthcare Analytics* 5, [doi:10.1016/j.health.2023.100286](https://doi.org/10.1016/j.health.2023.100286) | **ds001787** (full text read: 24 Himalayan Yoga meditators, Rishikesh). Despite the title, "mind wandering" is the **group label**: novice = MW, expert = non-MW. 6,341 ten-second segments from two occipital channels (O1-Oz, O2-Oz); wavelet sub-band statistics, Kruskal–Wallis feature selection, tree ensembles; 10-fold CV over segments. Best: 92.4% (bagged trees, alpha sub-band, O1-Oz) | Folds aren't described as grouped by person, and the feature selection isn't described as happening inside the folds; the limitations don't mention either. So this is expert vs novice, segment-level, and in ds001787 group goes with sex (10M/2F vs 2M/10F). Probe ratings aren't used. PLAN.md cited this DOI as "Islam & Tabassum"; that was wrong |
 | Singh et al. 2026, *Acadlore Trans AI Mach Learn* 5, [doi:10.56578/ataiml050401](https://doi.org/10.56578/ataiml050401) | **ds001787, expert vs novice** (full text read). 13,069 non-overlapping 5 s epochs; Morlet scalograms into PCA + SVM/RF and a squeeze-and-excitation ResNet. Stratified 67/33 split **at the epoch level** (seed 42). Accuracy: ResNet 98.3%, SVM 88.6%, RF 81.7% | The authors say epochs from one participant can sit in both train and test, so the results aren't subject-independent, and they suggest grouped splits. With 24 people, the test set mostly asks "have I seen this person?". Our expertise test shows how easily person traits pass as expertise here (EEG decodes sex at 0.92). Labels are group, not probe ratings |
 
 ## 4. Methods we rely on
@@ -48,6 +48,6 @@ docs support; where we haven't read the full text, it says so.
 | Decoding uses the window *before* the probe; the reaction to the probe is untested | H1: decode from the reaction; H2: reaction adds to the pre window | Both rejected, in two labs |
 | Within-dataset splits that share people inflate accuracy | Leave whole people out, score within each person | Model A: 0.60, p = 0.021 |
 | Med-EEG's gamma/theta claims rest on mis-aligned labels | G1–G4 re-tested with true labels | Gamma goes with *lower* concentration |
-| Expert-vs-novice decoders ignore that group tracks sex | Test expertise beyond sex | EEG reads sex (0.92), not expertise |
+| Expert-vs-novice decoders on ds001787 split epochs, not people (both papers in section 3), and ignore that group tracks sex | Test expertise beyond sex | EEG reads sex (0.92), not expertise |
 | Results from one lab | Replicate on ds008836 | Reaction null replicates; A transfers one way |
 | A linear decoder's weights are easy to misread | Explain with Haufe patterns and held-out SHAP | Theta carries the decision |

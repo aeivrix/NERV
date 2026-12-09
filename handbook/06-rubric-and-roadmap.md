@@ -47,11 +47,10 @@ Merge order: #20 into #17's branch, then #17, #21 and this handbook (#19) into m
 
 ## 6.4 Still open
 
-- Paste the pinned `REF` from `notebooks/eegnet_gamma.ipynb` into the Kaggle copy of the
-  notebook (the repo copy is pinned; `.github/workflows/tests.yml` now runs `make test`).
-- Read the full text of Dadhich et al. 2024 and NeuroState 2026, and fill in their
-  datasets and split units in LITERATURE.md.
 - Optional: LIME on 2–3 probes next to the exact SHAP values, to show why exact SHAP is
   preferred for a linear model.
-- The Kaggle notebooks don't save outputs; re-run with "Save & Run All" so the viewers
-  see results.
+
+Done since the first draft: the notebook is pinned in the repo and on Kaggle, both Kaggle
+notebooks were re-saved with "Save & Run All" on 2026-12-09 (EEGNet version 3, starter version 2), tests run in CI, and both ds001787 ML papers
+were read in full ([LITERATURE.md](../docs/LITERATURE.md)). Neither splits by person, and
+both classify expert vs novice; one calls that "mind wandering".

@@ -65,7 +65,8 @@ def replay(bids: Path, sub: str, ses: str, probes: pd.DataFrame, features: Path)
     ]
     m = sweep(raw, model, cols, busy)
     at = np.searchsorted(m.t.to_numpy(), p.onset_s.to_numpy() + PRE[1], side="right") - 1
-    p = p.assign(reading=m.score.to_numpy()[np.clip(at, 0, None)], state=state(p))
+    reading = np.where(at >= 0, m.score.to_numpy()[np.clip(at, 0, None)], np.nan)  # no future
+    p = p.assign(reading=reading, state=state(p))
     return {
         "subject": sub,
         "session": ses,

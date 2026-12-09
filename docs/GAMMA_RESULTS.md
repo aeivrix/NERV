@@ -46,7 +46,7 @@ Probably not, though it can't be ruled out completely.
 | G1 as planned | −0.077 | 0.002 |
 | + temporal 65–95 Hz muscle meter | −0.077 | 0.003 (muscle itself: p = 0.98) |
 | + muscle ICA components removed | −0.077 | 0.002 |
-| high gamma (65–95 Hz) ratio, with the muscle meter | −0.079 | 0.005 |
+| high gamma (65–95 Hz) ratio, with the muscle meter | −0.078 | 0.005 |
 
 - Within a person, the ratio and the muscle meter correlate moderately (median
   ρ = 0.28).
@@ -60,7 +60,7 @@ the n-th response trigger counts as question n, so a zero answer shifts the rest
 
 | | true labels (logs) | Med-EEG's positional labels |
 |---|---|---|
-| G1 ratio | **−0.077, p = 0.002** | −0.019, p = 0.42 |
+| G1 ratio | **−0.077, p = 0.002** | −0.018, p = 0.42 |
 | time on task → concentration | −0.020, p = 0.43 | **+0.070, p = 0.003** |
 | G3 ratio × group | p = 0.32 | p = 0.064, experts steeper |
 

@@ -33,7 +33,7 @@ of any session through the mind-wandering meter.
 - **Gamma tracks concentration, the other way round.** Within a person, more gamma in
   the 10 s before a probe means *less* concentration (β = −0.077 per SD, Holm p = 0.008).
   Muscle controls don't move it. Med-EEG missed it because its labels were misaligned:
-  with its positional labels the same test gives −0.019 (p = 0.42).
+  with its positional labels the same test gives −0.018 (p = 0.42).
   [GAMMA_RESULTS.md](docs/GAMMA_RESULTS.md)
 - **A second lab doesn't confirm it.** On ds008836 the slope has the same sign but isn't
   significant (−0.049, p = 0.24). Treat it as a lead, not a biomarker.

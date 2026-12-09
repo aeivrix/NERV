@@ -27,7 +27,7 @@ features ──meter──▶ results/demo/replay.json (the web demo)
 | `make expertise` | `expertise.py` | features → `expertise_*.csv` | Expert vs novice per person, tested beyond sex |
 | `make explore` | `explore.py`, `deep.py` | features, scores → `controls.csv`, `h3.csv`, `deep.csv` | Drowsiness and time controls, H3, Riemannian and EEGNet |
 | `make replicate` | `replicate.py` | ds008836 → `ds008836_*.csv` | The same pipeline on the second lab |
-| `make gamma` | `preprocess.py --gamma`, `spectral.py` | BDF → `gamma_features.csv` | Gamma-kept clean and Med-EEG's biomarkers |
+| `make gamma` | `preprocess.py --gamma`, `spectral.py` | BDF → `gamma_features.csv` | Gamma-kept clean and the gamma/theta biomarkers |
 | `make biomarker` | `biomarker.py` | features + gamma → `gamma_tests.csv`, `gamma_ml.csv` | Mixed models G1–G3, decoder G4, muscle controls, label-bug ablation |
 | `make kaggle` | `deep.py --export`, `replicate.py --kaggle` | epochs → `.npz` + CSVs | The Kaggle cuts |
 | `make audit` | `audit.py` | everything → `audit_*.csv` | Cross-lab transfer, feature variants, Haufe patterns, random slopes |
@@ -92,13 +92,13 @@ kept for the ±100 µV rule.
 
 ## Other modules
 
-- **`spectral.py`:** per probe from the gamma-kept 10 s pre window: Med-EEG's
+- **`spectral.py`:** per probe from the gamma-kept 10 s pre window: the
   gamma/theta ratio on Fz+Pz, theta-gamma phase-amplitude coupling (Tort MI minus
   circular-shift surrogates), high-gamma ratio (65–95 Hz), midline theta (Fz, FCz, Cz),
   a temporal muscle meter, and per-channel gamma and high-gamma power.
 - **`biomarker.py`:** z-scores those within each recording, fits linear mixed models with
   a random intercept per person (G1: Q1 ~ ratio + pac + time; G2: Q2 ~ midline theta +
-  time; G3: ratio × group and ratio × sex), adds muscle controls, swaps in Med-EEG's
+  time; G3: ratio × group and ratio × sex), adds muscle controls, swaps in
   positional labels to isolate the bug, and Holm-corrects the four primaries.
 - **`deep.py`:** Riemannian (covariances → tangent space → logistic regression; Xdawn
   for the reaction) and EEGNet (Lawhern et al. 2018, stock settings, 100 epochs, fixed

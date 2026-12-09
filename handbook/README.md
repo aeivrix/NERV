@@ -28,8 +28,8 @@ test it on people it has never seen, score it within each person, and check it a
 - The **10 s before the probe** carry a weak but real signal: within-person AUC **0.60**,
   p = 0.021 ([summary.csv](../results/tables/summary.csv)).
 - The brain's **reaction to the voice** carries nothing: AUC 0.49, in both labs.
-- **Gamma** goes with *shallower* meditation (β = −0.077 per SD, Holm p = 0.008). The
-  earlier project, Med-EEG, missed this because of the label bug
+- **Gamma** goes with *shallower* meditation (β = −0.077 per SD, Holm p = 0.008).
+  Positional labels hide it
   ([gamma_tests.csv](../results/tables/gamma_tests.csv)).
 - **EEGNet** scores at chance (0.49 / 0.47). Simple band power does better
   ([eegnet_kaggle.csv](../results/tables/eegnet_kaggle.csv)).

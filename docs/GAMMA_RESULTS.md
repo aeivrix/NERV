@@ -1,4 +1,4 @@
-# Stage 9 results: Med-EEG's gamma/theta claims, re-tested
+# Stage 9 results: the gamma/theta hypotheses
 
 Plan: [GAMMA_PLAN.md](GAMMA_PLAN.md) (frozen in #11 before unblinding).
 Code: `make gamma biomarker gamma-replicate`.
@@ -16,8 +16,8 @@ the ML layer.
 ## In one line
 
 Gamma/theta does track meditation depth, but **the other way round**: within a person,
-more gamma means *shallower* meditation. Med-EEG missed it because its labels were
-misaligned. In a second lab (ds008836) the slope has the same sign but is not
+more gamma means *shallower* meditation. Positional labels from `events.tsv` hide
+it. In a second lab (ds008836) the slope has the same sign but is not
 significant, so the finding is **not replicated**.
 
 ## Primary tests (Holm across four)
@@ -29,10 +29,10 @@ significant, so the finding is **not replicated**.
 | G3 | the ratio works differently in experts | ratio × novice β = −0.077 (−0.231 to 0.076) | 0.32 | 0.64 |
 | G4 | A + gamma beats A (within-subject AUC) | 0.599 vs 0.597 | 0.57 | 0.64 |
 
-- **G1** is significant, and its sign contradicts the abstract. It holds with a random
+- **G1** is significant, and its sign contradicts the hypothesis. It holds with a random
   slope per person too (β = −0.081, p = 0.004; [AUDIT.md](AUDIT.md)).
-- **G2** isn't significant, and its sign is also the abstract's opposite.
-- **G3**, Med-EEG's strongest result (p = 0.0003 on its labels), is gone.
+- **G2** isn't significant, and its sign is also opposite to the hypothesis.
+- **G3** isn't significant (on positional labels: p = 0.064, experts steeper).
 - **G4:** gamma adds nothing to model A. The two-number biomarker `[ratio, pac]` alone
   scores 0.554 (CI 0.480–0.622, permutation p = 0.13), below the 64-channel model
   A's 0.597 (p = 0.023).
@@ -55,18 +55,18 @@ Probably not, though it can't be ruled out completely.
 
 ## The label bug, isolated
 
-Same EEG, same probes, same models. The only change is Med-EEG's positional labels:
+Same EEG, same probes, same models. The only change is positional labels:
 the n-th response trigger counts as question n, so a zero answer shifts the rest.
 
-| | true labels (logs) | Med-EEG's positional labels |
+| | true labels (logs) | positional labels |
 |---|---|---|
 | G1 ratio | **−0.077, p = 0.002** | −0.018, p = 0.42 |
 | time on task → depth | −0.020, p = 0.43 | **+0.070, p = 0.002** |
 | G3 ratio × group | p = 0.32 | p = 0.064, experts steeper |
 
-Two of Med-EEG's findings follow the labels rather than the EEG:
-- its depth null;
-- its "depth rises over a session" (p = 0.0004 there).
+Two results follow the labels rather than the EEG:
+- the ratio–depth link disappears;
+- a "depth rises over a session" trend appears (p = 0.002).
 
 ## Exploratory (added after unblinding)
 
@@ -146,12 +146,12 @@ settings, leave-one-subject-out, the same 485 probes. Table: `eegnet_kaggle.csv`
 
 ## What this means
 
-- **Med-EEG's abstract:**
+- **The hypotheses:**
   - The direction is wrong: higher gamma does not mean deeper meditation here.
   - Theta doesn't rise with attentional failure.
   - Personalisation didn't help.
 - **The real effect:** a moment-to-moment, within-person, negative link between gamma
-  and meditation depth. Med-EEG's label bug hid it. It holds in one dataset, and the
+  and meditation depth. Positional labels hide it. It holds in one dataset, and the
   second lab doesn't confirm it. Treat it as a lead, not a biomarker.
 - **Expertise is still sex.**
 - **EEGNet** scores at chance with or without gamma (0.49 and 0.47).

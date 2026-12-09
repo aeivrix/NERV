@@ -1,4 +1,4 @@
-"""stage 9: med-eeg's label bug reproduced on purpose, and a planted ratio effect found."""
+"""stage 9: the positional-label bug reproduced on purpose, and a planted ratio effect found."""
 
 import numpy as np
 import pandas as pd
@@ -7,7 +7,7 @@ from probe_eeg.biomarker import positional, run
 
 
 def test_positional_labels_slide_after_a_zero():
-    # true answers q1=0, q2=2, q3=1 send triggers [4, 2]: med-eeg reads q1=2, q2=1
+    # true answers q1=0, q2=2, q3=1 send triggers [4, 2]: a positional reader gets q1=2, q2=1
     assert positional([4, 2])[:2] == [2.0, 1.0] and np.isnan(positional([4, 2])[2])
 
 

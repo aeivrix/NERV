@@ -16,7 +16,7 @@ During meditation, a recorded voice interrupts every 30–90 s and asks people t
 their depth, mind wandering and drowsiness. NERV uses those recordings
 ([OpenNeuro ds001787](https://openneuro.org/datasets/ds001787)) to ask two things:
 
-1. Do gamma and theta track meditation depth, as Med-EEG claimed?
+1. Do gamma and theta track meditation depth, moment to moment?
    ([why](docs/GAMMA_PLAN.md#why))
 2. Does the brain's *reaction* to the voice give away the answer, in the second before
    the person replies?
@@ -32,12 +32,12 @@ of any session through the mind-wandering meter.
 
 - **Gamma tracks meditation depth, the other way round.** Within a person, more gamma in
   the 10 s before a probe means *shallower* meditation (β = −0.077 per SD, Holm p = 0.008).
-  Muscle controls don't move it. Med-EEG missed it because its labels were misaligned:
-  with its positional labels the same test gives −0.018 (p = 0.42).
+  Muscle controls don't move it. Misaligned labels hide it: read the answers by position
+  from `events.tsv` and the same test gives −0.018 (p = 0.42).
   [GAMMA_RESULTS.md](docs/GAMMA_RESULTS.md)
 - **A second lab doesn't confirm it.** On ds008836 the slope has the same sign but isn't
   significant (−0.049, p = 0.24). Treat it as a lead, not a biomarker.
-- **Med-EEG's other claims don't hold:** theta doesn't rise with mind wandering, the
+- **The other gamma/theta hypotheses don't hold:** theta doesn't rise with mind wandering, the
   expert difference is gone (p = 0.32), and adding gamma to a decoder adds nothing
   (AUC 0.599 vs 0.597).
 - **EEGNet on a Kaggle T4 scores at chance**, with gamma (AUC 0.47) and without (0.49).
@@ -89,8 +89,8 @@ make models      # stage 3: features, models A/B/C, permutation tests (~1 h)
 make expertise   # side angle: expert vs novice, tested beyond sex
 make explore     # stage 5 (exploratory): controls, H3, Riemannian + EEGNet
 make replicate   # stage 6: same pipeline on ds008836
-make gamma       # stage 9a: gamma-kept clean and Med-EEG's biomarkers
-make biomarker   # stage 9b: Med-EEG's claims re-tested (docs/GAMMA_PLAN.md)
+make gamma       # stage 9a: gamma-kept clean and the gamma/theta biomarkers
+make biomarker   # stage 9b: gamma/theta hypotheses G1–G4 (docs/GAMMA_PLAN.md)
 make kaggle      # stage 9c: the Kaggle cuts of both datasets
 make gamma-replicate  # stage 9d: gamma on ds008836, expertise with gamma
 make audit       # stage 10 (exploratory): model A across labs, what it reads

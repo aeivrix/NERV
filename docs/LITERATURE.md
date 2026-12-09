@@ -47,7 +47,7 @@ docs support; where we haven't read the full text, it says so.
 | Ratings in ds001787's `events.tsv` lose every zero | Recover true labels from the logs (O1) | 99.5% trigger agreement ([DATA.md](DATA.md)) |
 | Decoding uses the window *before* the probe; the reaction to the probe is untested | H1: decode from the reaction; H2: reaction adds to the pre window | Both rejected, in two labs |
 | Within-dataset splits that share people inflate accuracy | Leave whole people out, score within each person | Model A: 0.60, p = 0.021 |
-| Med-EEG's gamma/theta claims rest on mis-aligned labels | G1–G4 re-tested with true labels | Gamma goes with *shallower* meditation |
+| Gamma/theta tests that read ds001787's ratings by position use mis-aligned labels | G1–G4 tested with true labels | Gamma goes with *shallower* meditation |
 | Expert-vs-novice decoders on ds001787 split epochs, not people (both papers in section 3), and ignore that group tracks sex | Test expertise beyond sex | EEG reads sex (0.92), not expertise |
 | Results from one lab | Replicate on ds008836 | Reaction null replicates; A transfers one way |
 | A linear decoder's weights are easy to misread | Explain with Haufe patterns and held-out SHAP | Theta carries the decision |

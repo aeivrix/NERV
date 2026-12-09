@@ -99,7 +99,7 @@ def topomaps(values: pd.Series, title: str, path: Path) -> None:
 
 def separability(df, cols, figs: Path) -> tuple[pd.DataFrame, pd.Series]:
     X, y, g = df[cols].to_numpy(), df.y.to_numpy(), df.subject.to_numpy()
-    f = pd.Series(fisher(X, y), index=cols).sort_values(ascending=False)
+    f = pd.Series(fisher(X, y), index=cols, name="fisher_ratio").sort_values(ascending=False)
     s = loso(X, y, g)
     rows = {
         "silhouette by class (192 features)": silhouette_score(X, y),
@@ -238,6 +238,7 @@ def main() -> None:
     df = dataset(feats)
     cols = [c for c in df if c.startswith("pre.")]
     a.figures.mkdir(parents=True, exist_ok=True)
+    a.tables.mkdir(parents=True, exist_ok=True)
 
     steps = eda(probes, feats, df, a.figures)
     sep, f = separability(df, cols, a.figures)

@@ -25,7 +25,7 @@ significant, so the finding is **not replicated**.
 | | Claim | Result | p | Holm p |
 |---|---|---|---|---|
 | G1 | ratio tracks depth (Q1) | **β = −0.077** per within-session SD (95% CI −0.126 to −0.029) | 0.002 | **0.008** |
-| G2 | midline theta rises with mind wandering | β = −0.049 (−0.095 to −0.003), wrong sign | 0.036 | 0.106 |
+| G2 | midline theta rises with mind wandering | β = −0.049 (−0.095 to −0.003), wrong sign | 0.035 | 0.106 |
 | G3 | the ratio works differently in experts | ratio × novice β = −0.077 (−0.231 to 0.076) | 0.32 | 0.64 |
 | G4 | A + gamma beats A (within-subject AUC) | 0.599 vs 0.597 | 0.57 | 0.64 |
 
@@ -61,7 +61,7 @@ the n-th response trigger counts as question n, so a zero answer shifts the rest
 | | true labels (logs) | Med-EEG's positional labels |
 |---|---|---|
 | G1 ratio | **−0.077, p = 0.002** | −0.018, p = 0.42 |
-| time on task → depth | −0.020, p = 0.43 | **+0.070, p = 0.003** |
+| time on task → depth | −0.020, p = 0.43 | **+0.070, p = 0.002** |
 | G3 ratio × group | p = 0.32 | p = 0.064, experts steeper |
 
 Two of Med-EEG's findings follow the labels rather than the EEG:

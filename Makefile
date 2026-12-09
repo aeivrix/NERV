@@ -53,7 +53,7 @@ gamma-replicate: gamma  ## stage 9d: g1 on ds008836 + expertise with gamma -> re
 	uv run python -m probe_eeg.replicate --gamma
 	uv run python -m probe_eeg.expertise --gamma data/processed/gamma_features.csv
 
-audit: gamma features  ## stage 10 (exploratory): model a across labs, what it reads -> results/tables/
+audit: gamma features  ## stage 10 (exploratory; needs make replicate's epochs): model a across labs, what it reads -> results/tables/
 	uv run python -m probe_eeg.audit
 
 analysis: features  ## stage 11 (exploratory): eda, separability, correlation, pca -> results/
@@ -76,7 +76,7 @@ lab:
 	uv run jupyter lab
 
 .PHONY: explain explain-kaggle
-explain:          ## exploratory held-out SHAP for model A; needs processed features
+explain: features  ## exploratory held-out SHAP for model A
 	uv run python -m probe_eeg.explain
 
 KAGGLE_EXPORT ?= data/processed/kaggle

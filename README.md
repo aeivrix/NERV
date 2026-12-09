@@ -117,6 +117,7 @@ target), or pass `BIDS=/path/to/ds001787` to `make`.
 | [LITERATURE.md](docs/LITERATURE.md) | literature review and gap → objective |
 | [ANALYSIS.md](docs/ANALYSIS.md) | EDA, class separability, correlation, PCA/t-SNE (exploratory) |
 | [EXPLAINABILITY.md](docs/EXPLAINABILITY.md) | SHAP for model A and the Kaggle variant (exploratory) |
+| [AUC_TUNING.md](docs/AUC_TUNING.md) | Nested model tuning on the Kaggle export (exploratory) |
 
 ## Layout
 

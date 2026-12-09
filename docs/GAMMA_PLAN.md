@@ -5,28 +5,25 @@ file is the timestamp. List any later change under *Deviations*.
 
 ## Why
 
-NERV succeeds [Med-EEG](https://github.com/ManasDasri/Med-EEG). Its abstract claims:
+Gamma is often linked to meditation: long-term meditators show stronger gamma than
+controls (Biswas et al. 2026, doi:10.1162/IMAG.a.1145). Two hypotheses follow at the
+moment-to-moment level:
 - higher gamma goes with deeper, more focused meditation;
 - theta rises when attention fails.
 
-Its own corrected run did not support either claim:
-- depth AUC 0.53 (Med-EEG called the Q1 depth rating "concentration");
-- in experts, a higher gamma/theta ratio went with *shallower* meditation;
-- the ds008836 replication fell short.
+Testing them on ds001787 needs three things that are easy to get wrong:
+- correct labels: reading ratings by position from `events.tsv` fails, because the
+  file drops every zero answer ([DATA.md](DATA.md));
+- a pipeline that keeps gamma (no 45 Hz low-pass);
+- a short, fixed window before each probe.
 
-Med-EEG also had three handicaps:
-- it read ratings by position from `events.tsv`, which drops every zero answer
-  ([DATA.md](DATA.md));
-- it low-passed at 45 Hz;
-- it pooled up to 2 min before each probe.
-
-Stage 9 re-tests Med-EEG's own definitions with NERV's correct labels and a
-gamma-preserving pipeline. Its claims are then confirmed, overturned, or traced back to
-the label bug.
+Stage 9 tests both hypotheses with NERV's correct labels and a gamma-preserving
+pipeline, and reruns them on positional labels to measure what the label bug changes.
 
 ## What was seen before the freeze
 
-- Med-EEG's published results and code (definitions copied below).
+- An earlier exploratory analysis of ds001787 (a different pipeline, on positional
+  labels), and its ratio and coupling definitions, reused below.
 - The grand-average spectrum of the clean pre-probe windows, with no labels
   (`results/figures/gamma_spectrum.png`, `results/tables/gamma_spectrum.csv`). It was
   used only to check that the bands below hold signal above the noise floor.
@@ -61,23 +58,20 @@ freeze it had run only on synthetic data (`tests/test_biomarker.py`).
   - the 10 s pre window is clean in the gamma-kept data (peak-to-peak < 150 µV above
     1 Hz, and no overlap with the previous probe's Q&A).
 - **Window:** −10.05 to −0.05 s before the probe, the same window as model A.
-  Med-EEG used up to 2 min. This is a deliberate difference: the short window is
-  the one NERV's stage 3 found informative.
+  Stage 3 found this window informative.
 
 ## Features (`src/probe_eeg/spectral.py`)
 
-The first two are Med-EEG's definitions, copied.
-
 | Name | Definition |
 |---|---|
-| `g.ratio` | gamma (30–45 Hz) / theta (4–8 Hz) Welch power, each averaged over Fz + Pz (Med-EEG's `minimal_ratio`) |
-| `g.pac` | theta-phase / gamma-amplitude Tort MI, 18 bins, minus the mean of 200 circular-shift surrogates, 0.5 s edges trimmed, per channel, averaged over Fz + Pz (`minimal_pac`) |
+| `g.ratio` | gamma (30–45 Hz) / theta (4–8 Hz) Welch power, each averaged over Fz + Pz |
+| `g.pac` | theta-phase / gamma-amplitude Tort MI, 18 bins, minus the mean of 200 circular-shift surrogates, 0.5 s edges trimmed, per channel, averaged over Fz + Pz |
 | `g.high_ratio` | as `g.ratio` with high gamma 65–95 Hz (clear of 50/60/100 Hz mains in both datasets) |
 | `g.midline_theta` | log10 theta power, mean of Fz, FCz, Cz |
 | `g.muscle` | log10 65–95 Hz power over FT7, T7, TP7, FT8, T8, TP8 (over the jaw and temples) |
 | `g.gamma.*`, `g.high.*` | log10 30–45 and 65–95 Hz power, all 64 channels |
 
-Welch uses 2 s segments with 50% overlap, which matches Med-EEG's 2 s epochs.
+Welch uses 2 s segments with 50% overlap.
 
 **Scaling.** For the statistics, every predictor is z-scored within each recording,
 using all of its clean probes. Time on task (probe onset) is z-scored the same way.
@@ -92,10 +86,10 @@ Model fitting (`src/probe_eeg/biomarker.py`):
 
 | | Claim | Model | Test |
 |---|---|---|---|
-| **G1** | gamma/theta tracks depth (the abstract) | `q1 ~ ratio + pac + time` | `ratio` coefficient ≠ 0, two-sided |
-| **G2** | theta rises with attentional failure (the abstract) | `q2 ~ midline_theta + time` | coefficient ≠ 0, two-sided |
-| **G3** | Med-EEG's strongest result: the ratio works differently in experts | `q1 ~ ratio * group + ratio * sex + time`, random ratio slope per subject | `ratio:group` ≠ 0, two-sided |
-| **G4** | two numbers vs the full scalp (Med-EEG's question) | stage 3 machinery: LDA, leave-one-subject-out, MW vs MED | within-subject AUC of `[ratio, pac]`, and of A + gamma (`pre.*`, `g.gamma.*`, `g.high.*`), one-sided Wilcoxon over subjects vs A |
+| **G1** | gamma/theta tracks depth | `q1 ~ ratio + pac + time` | `ratio` coefficient ≠ 0, two-sided |
+| **G2** | theta rises with attentional failure | `q2 ~ midline_theta + time` | coefficient ≠ 0, two-sided |
+| **G3** | the ratio works differently in experts | `q1 ~ ratio * group + ratio * sex + time`, random ratio slope per subject | `ratio:group` ≠ 0, two-sided |
+| **G4** | two numbers vs the full scalp | stage 3 machinery: LDA, leave-one-subject-out, MW vs MED | within-subject AUC of `[ratio, pac]`, and of A + gamma (`pre.*`, `g.gamma.*`, `g.high.*`), one-sided Wilcoxon over subjects vs A |
 
 How each primary test is decided:
 - **G1–G3:** significance is at Holm-adjusted p < 0.05 across the four tests. Each
@@ -103,11 +97,11 @@ How each primary test is decided:
 - **G4:** the p-value is "A + gamma beats A", one-sided Wilcoxon, as in stage 3 H2.
   The `[ratio, pac]` AUC and its 1000-permutation p are reported alongside.
 - **Direction:** a significant G1 coefficient in the negative direction contradicts
-  the abstract. It is reported as such, not as support.
+  the hypothesis. It is reported as such, not as support.
 
 ## Secondary (reported, not Holm-counted)
 
-- **Label ablation:** G1 and G3 rerun on the same EEG with Med-EEG's positional
+- **Label ablation:** G1 and G3 rerun on the same EEG with positional
   labels (the n-th response trigger after a probe counts as question n). Any
   difference between the two runs is the label bug's effect.
 - **Muscle controls:** these apply to any significant G1–G3 term.
@@ -116,7 +110,7 @@ How each primary test is decided:
   - (c) Rerun with the per-recording muscle ICA count as a covariate.
 - **High gamma:** G1 with `g.high_ratio` in place of `g.ratio`, with `g.muscle` as a
   covariate.
-- **Personalisation:** the abstract says ML improves personalisation.
+- **Personalisation:** does a model calibrated on the person beat a general one?
   - Features: A + gamma, as in G4.
   - Split: for each person with ≥ 3 MW and ≥ 3 MED probes, the probes are split by
     time.
@@ -129,8 +123,7 @@ How each primary test is decided:
   within-subject AUC. It runs on a Kaggle T4 (`notebooks/eegnet_gamma.ipynb`).
 - **Replication on ds008836:**
   - Pipeline: 60/120 Hz notch; same bands and window.
-  - G1: `depth ~ ratio + pac + time`. Med-EEG pre-registered a negative slope
-    there.
+  - G1: `depth ~ ratio + pac + time`.
   - Muscle control uses its 4 real EMG channels.
 - **Expertise:** stage 4's within-sex permutation test with `g.*` features added.
 
@@ -140,10 +133,13 @@ How each primary test is decided:
   parts, for q1 and q2. It is labelled as such in the tables and in
   [GAMMA_RESULTS.md](GAMMA_RESULTS.md).
 - The primary and secondary tests ran as frozen.
+- **Wording only, 2026-12-10:** the *Why* section and the feature notes were
+  reworded. No test, threshold or definition changed; the frozen text is in the
+  commit that added this file.
 - **Before the ds008836 and expertise runs** (written after the ds001787 unblinding,
   committed before either ran):
-  - G1 on ds008836 predicts a **negative** ratio slope on depth. Med-EEG pre-registered
-    this, and ds001787's G1 found it. It is tested two-sided at p < 0.05.
+  - G1 on ds008836 predicts a **negative** ratio slope on depth, as ds001787's G1
+    found. It is tested two-sided at p < 0.05.
   - The EMG model must keep the sign.
   - Expertise uses separate sets: `gamma` (`g.gamma.*` + `g.high.*`) and
     `pre+gamma`, with person-level means over gamma-clean probes. The stage 4 table

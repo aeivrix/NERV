@@ -15,9 +15,8 @@ If EEG could tell mind wandering from focused meditation, you could:
 1. **The reaction (the new idea).** Past work decodes the answer from the 10 s *before*
    the probe. Does the brain's *reaction* to the voice, in the second before the person
    answers, also give the answer away? (Hypotheses H1–H3 in [PLAN.md](../docs/PLAN.md).)
-2. **Gamma and theta (re-testing Med-EEG).** The earlier team project, Med-EEG, claimed
-   that higher gamma means deeper meditation and that theta rises when attention fails.
-   Do those claims hold with correct labels? ([GAMMA_PLAN.md](../docs/GAMMA_PLAN.md))
+2. **Gamma and theta.** Does higher gamma mean deeper meditation, and does theta rise
+   when attention fails? Tested with correct labels. ([GAMMA_PLAN.md](../docs/GAMMA_PLAN.md))
 
 ## Why it matters, and what was there before
 
@@ -45,7 +44,7 @@ If EEG could tell mind wandering from focused meditation, you could:
 | H1 | Decode it from the reaction to the voice (model B) | `models.py` |
 | H2 | Pre + reaction beats pre alone (C > A) | `models.py` |
 | H3 | Weaker evoked response when the mind wanders | `explore.py` |
-| G1–G4 | Med-EEG's gamma/theta claims, re-tested | `biomarker.py` |
+| G1–G4 | Gamma/theta hypotheses | `biomarker.py` |
 | R1–R3 | The same results in a second lab | `replicate.py` |
 | X1 | What the model relies on (Haufe patterns, SHAP) | `audit.py`, PR #17 |
 

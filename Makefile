@@ -37,12 +37,12 @@ explore: models   ## stage 5 (exploratory): controls, h3, riemannian + eegnet ->
 replicate:        ## stage 6: same pipeline on ds008836 (needs data/raw/ds008836) -> results/
 	uv run python -m probe_eeg.replicate
 
-gamma: labels     ## stage 9a: gamma-kept clean + med-eeg biomarkers, label-blind -> data/processed/
+gamma: labels     ## stage 9a: gamma-kept clean + gamma/theta biomarkers, label-blind -> data/processed/
 	uv run python -m probe_eeg.preprocess --gamma --bids $(BIDS) --jobs $(JOBS)
 	uv run python -m probe_eeg.spectral
 	$(MAKE) figures
 
-biomarker: gamma features  ## stage 9b: med-eeg's claims re-tested (docs/GAMMA_PLAN.md) -> results/tables/
+biomarker: gamma features  ## stage 9b: gamma/theta hypotheses g1-g4 (docs/GAMMA_PLAN.md) -> results/tables/
 	uv run python -m probe_eeg.biomarker
 
 kaggle: gamma     ## stage 9c: the kaggle cuts of both datasets -> data/processed/

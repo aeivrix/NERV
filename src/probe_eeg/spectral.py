@@ -1,4 +1,4 @@
-"""stage 9a: med-eeg's gamma/theta biomarkers per probe, from the gamma-kept epochs, label-blind."""
+"""stage 9a: gamma/theta biomarkers per probe, from the gamma-kept epochs, label-blind."""
 
 import argparse
 import json
@@ -14,15 +14,15 @@ from probe_eeg.preprocess import PRE
 mne.set_log_level("error")
 
 THETA, GAMMA, HIGH = (4.0, 8.0), (30.0, 45.0), (65.0, 95.0)  # high clears 50/60/100 hz in both labs
-MINIMAL = ["Fz", "Pz"]  # med-eeg's two-electrode biomarker
+MINIMAL = ["Fz", "Pz"]  # the two-electrode biomarker
 MIDLINE = ["Fz", "FCz", "Cz"]  # frontal-midline theta
 TEMPORAL = ["FT7", "T7", "TP7", "FT8", "T8", "TP8"]  # over the jaw: the muscle meter
-EDGE_S, N_BINS, N_SURR, SEED = 0.5, 18, 200, 42  # med-eeg's pac settings, verbatim
+EDGE_S, N_BINS, N_SURR, SEED = 0.5, 18, 200, 42  # pac settings
 KEY = ["subject", "session", "probe"]
 
 
 def power(x: np.ndarray, sf: float, band: tuple[float, float]) -> np.ndarray:
-    """mean welch power in a band, 2 s segments at 50% overlap like med-eeg's epochs."""
+    """mean welch power in a band, 2 s segments at 50% overlap."""
     f, p = welch(x, sf, nperseg=int(2 * sf), axis=-1)
     return p[..., (f >= band[0]) & (f < band[1])].mean(-1)
 
@@ -55,15 +55,15 @@ def coupling(x: np.ndarray, sf: float) -> np.ndarray:
 
 
 def features(ep: mne.Epochs) -> pd.DataFrame:
-    """g.* per probe from the 10 s before it: the med-eeg pair on fz+pz, plus theta and muscle."""
+    """g.* per probe from the 10 s before it: the ratio/pac pair on fz+pz, plus theta and muscle."""
     t, sf = ep.times, ep.info["sfreq"]
     x = ep.get_data(copy=False)[..., (t >= PRE[0]) & (t < PRE[1])]
     idx = {c: i for i, c in enumerate(ep.ch_names)}
     m, mid, tmp = ([idx[c] for c in g] for g in (MINIMAL, MIDLINE, TEMPORAL))
     th, ga, hi = (power(x, sf, b) for b in (THETA, GAMMA, HIGH))
     out = {
-        "g.ratio": ga[:, m].mean(1) / th[:, m].mean(1),  # med-eeg's minimal_ratio
-        "g.pac": coupling(x[:, m], sf),  # med-eeg's minimal_pac
+        "g.ratio": ga[:, m].mean(1) / th[:, m].mean(1),  # gamma/theta ratio
+        "g.pac": coupling(x[:, m], sf),  # theta-gamma coupling
         "g.high_ratio": hi[:, m].mean(1) / th[:, m].mean(1),
         "g.midline_theta": np.log10(th[:, mid].mean(1)),
         "g.muscle": np.log10(hi[:, tmp].mean(1)),

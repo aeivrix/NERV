@@ -1,4 +1,4 @@
-"""the med-eeg pair: pac sees gamma riding theta, the ratio sees gamma grow."""
+"""the biomarker pair: pac sees gamma riding theta, the ratio sees gamma grow."""
 
 import mne
 import numpy as np

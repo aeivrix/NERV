@@ -21,7 +21,7 @@
 
 `events.tsv` encodes key *k* as trigger value 2^k. Key 0 would be value 1, which never
 appears in any file. So **every zero rating is missing**, and a 0 in Q1 or Q2 shifts the
-later answers into the wrong question. Med-EEG read answers by position and inherited this.
+later answers into the wrong question. Reading answers by position inherits this.
 
 We read ratings from the behavioural logs instead (`code/MW_Current_TextFileBIDS.zip`),
 which record every key press with its question number. `labels.py` matches each log to

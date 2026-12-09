@@ -41,7 +41,7 @@ Band power is the mean over the band's bins, then log10:
 | theta | 4–8 |
 | alpha | 8–13 |
 | beta | 13–30 |
-| gamma (Med-EEG) | 30–45 |
+| gamma | 30–45 |
 | high gamma | 65–95 |
 
 Logs make power roughly normal, and turn ratios into differences.

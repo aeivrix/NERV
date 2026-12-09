@@ -177,7 +177,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   <div class="ch"><a href="#before" data-tip="The weak clue, turned into a meter"><span class="no">03</span>The 10 Seconds Before</a>
     <div class="subs"><div><a href="#replay" data-tip="Play any of the 37 sessions">The Replay</a><a href="#meter" data-tip="Clean, read, score, sweep">How the Meter Works</a></div></div>
   </div>
-  <div class="ch"><a href="#gamma" data-tip="Med-EEG's claim, re-tested"><span class="no">04</span>Gamma, the Other Way Round</a>
+  <div class="ch"><a href="#gamma" data-tip="The gamma/theta hypothesis, tested"><span class="no">04</span>Gamma, the Other Way Round</a>
     <div class="subs"><div><a href="#muscle" data-tip="Three checks against jaw tension">Is It Muscle?</a><a href="#bug" data-tip="True vs positional labels">What the Bug Hid</a><a href="#second" data-tip="The ds008836 replication">A Second Lab</a></div></div>
   </div>
   <div class="ch"><a href="#experts" data-tip="Mostly sex"><span class="no">05</span>What "Expert" Decoders Read</a>
@@ -202,7 +202,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   <p>That's exactly what <a href="https://openneuro.org/datasets/ds001787">OpenNeuro ds001787</a> did. 24 meditators sat with 64 <abbr tabindex="0" data-tip="Electroencephalography: tiny voltages from electrodes on the scalp, 256 samples a second here">EEG</abbr> electrodes on their heads while a recorded voice cut in every 30 to 90 seconds and asked three questions. NERV takes those recordings and asks two things of them:</p>
   <ol>
     <li>Does the brain's <em>reaction</em> to the voice give away the answer, in the second before the person replies?</li>
-    <li>Do gamma and theta rhythms track meditation depth, as an earlier project, Med-EEG, claimed?</li>
+    <li>Do gamma and theta rhythms track meditation depth, moment to moment?</li>
   </ol>
   <p>The main tests below were <abbr tabindex="0" data-tip="Committed before any model saw real labels, so the commit date is the timestamp">frozen in git</abbr> before they saw a real label, and anything added later is marked exploratory. Where something didn't work, it's reported as not working.</p>
 
@@ -226,7 +226,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
     <figcaption>A zero answer leaves no trigger, so every answer after it slides into the wrong question.</figcaption>
   </figure>
   <p>But a rating of zero never produced a trigger. Zeros simply vanish, 530 of them in the drowsiness question alone, and every answer after a zero shifts into the wrong slot. I recovered the true ratings from the study's behavioural logs instead, after aligning each log to its recording (99.5% of triggers agree).</p>
-  <blockquote>*This turns out to matter a lot. Two of Med-EEG's headline results come from this bug, not from the brain. More on that <a href="#bug">below</a>.</blockquote>
+  <blockquote>*This turns out to matter a lot. Read the answers by position and two results change: the gamma effect disappears and a fake time trend appears. More on that <a href="#bug">below</a>.</blockquote>
 
   <h2 id="reaction">Listening to the Reaction</h2>
   <p>Most EEG studies decode mind wandering from the seconds <em>before</em> a probe. Nobody had checked whether the brain's first second of <em>hearing</em> the question already knows the answer. If you were lost in thought, maybe the voice lands differently.</p>
@@ -294,7 +294,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   </ol>
 
   <h2 id="gamma">Gamma, the Other Way Round</h2>
-  <p>Med-EEG's abstract made a tidy claim: <abbr tabindex="0" data-tip="Fast brain rhythm, 30–45 Hz; also where muscle noise lives">more gamma</abbr> (30–45 Hz) relative to <abbr tabindex="0" data-tip="Slow brain rhythm, 4–8 Hz, often linked to drowsiness and mind wandering">theta</abbr> (4–8 Hz) means deeper, more focused meditation, and theta rises when attention fails. NERV re-tested it with the correct labels and a pipeline that keeps gamma, using Med-EEG's own definitions, with four tests decided in advance.</p>
+  <p>The hypothesis: <abbr tabindex="0" data-tip="Fast brain rhythm, 30–45 Hz; also where muscle noise lives">more gamma</abbr> (30–45 Hz) relative to <abbr tabindex="0" data-tip="Slow brain rhythm, 4–8 Hz, often linked to drowsiness and mind wandering">theta</abbr> (4–8 Hz) means deeper, more focused meditation, and theta rises when attention fails. NERV tested it with the correct labels and a pipeline that keeps gamma, with four tests decided in advance.</p>
   <table>
     <tr><th>Claim</th><th>Result</th><th><abbr tabindex="0" data-tip="p-value corrected for running four tests at once (Holm method)">Holm p</abbr></th></tr>
     <tr><td>gamma/theta tracks meditation depth</td><td class="n"><abbr tabindex="0" data-tip="Change in the 0–3 rating per standard deviation of the ratio, within a session">β</abbr> = −0.077</td><td class="n">0.008</td></tr>
@@ -312,7 +312,7 @@ footer { border-top: 1px solid var(--line); margin-top: 96px; padding-top: 20px;
   </div>
 
   <h3 id="bug">What the Bug Hid</h3>
-  <p>Same EEG, same probes, same model. The only change is swapping the true labels for the positional ones Med-EEG read from <code>events.tsv</code>:</p>
+  <p>Same EEG, same probes, same model. The only change is swapping the true labels for the positional ones read from <code>events.tsv</code>:</p>
   <table>
     <tr><th></th><th>true labels</th><th>positional labels</th></tr>
     <tr><td>gamma/theta → depth</td><td class="n">−0.077, p = 0.002</td><td class="n">−0.018, p = 0.42</td></tr>

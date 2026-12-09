@@ -1,4 +1,4 @@
-"""stage 9b: med-eeg's gamma/theta claims re-tested with true labels (docs/GAMMA_PLAN.md)."""
+"""stage 9b: the gamma/theta hypotheses tested with true labels (docs/GAMMA_PLAN.md)."""
 
 import argparse
 import warnings
@@ -51,13 +51,13 @@ def lme(d: pd.DataFrame, test: str, formula: str, re: str | None = None) -> pd.D
 
 
 def positional(responses: list[int]) -> list[float]:
-    """med-eeg's reading: the n-th response trigger is question n, so a zero shifts the rest."""
+    """positional reading: the n-th response trigger is question n, so a zero shifts the rest."""
     r = [np.log2(v) for v in responses][:3]
     return r + [np.nan] * (3 - len(r))
 
 
 def ablate(d: pd.DataFrame, bids: Path) -> pd.DataFrame:
-    """swap in med-eeg's positional q1/q2 for the same probes; nothing else changes."""
+    """swap in positional q1/q2 for the same probes; nothing else changes."""
     out = d.copy()
     for (sub, ses), g in d.groupby(["subject", "session"]):
         name = f"{sub}_{ses}_task-meditation_events.tsv"

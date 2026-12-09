@@ -34,7 +34,7 @@ the same person ends up in both training and testing.
 
 ## What was seen before the freeze
 
-- The Med-EEG project (a different pipeline on the same data) found subject-level EEG
+- An earlier exploratory analysis (a different pipeline on the same data) found subject-level EEG
   AUC 0.83 for expertise, against 0.82 for a sex-only baseline.
 - The group × sex table above.
 

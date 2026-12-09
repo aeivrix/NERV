@@ -10,8 +10,8 @@ NERV succeeds [Med-EEG](https://github.com/ManasDasri/Med-EEG). Its abstract cla
 - theta rises when attention fails.
 
 Its own corrected run did not support either claim:
-- concentration AUC 0.53;
-- in experts, a higher gamma/theta ratio went with *lower* concentration;
+- depth AUC 0.53 (Med-EEG called the Q1 depth rating "concentration");
+- in experts, a higher gamma/theta ratio went with *shallower* meditation;
 - the ds008836 replication fell short.
 
 Med-EEG also had three handicaps:
@@ -92,7 +92,7 @@ Model fitting (`src/probe_eeg/biomarker.py`):
 
 | | Claim | Model | Test |
 |---|---|---|---|
-| **G1** | gamma/theta tracks concentration (the abstract) | `q1 ~ ratio + pac + time` | `ratio` coefficient ≠ 0, two-sided |
+| **G1** | gamma/theta tracks depth (the abstract) | `q1 ~ ratio + pac + time` | `ratio` coefficient ≠ 0, two-sided |
 | **G2** | theta rises with attentional failure (the abstract) | `q2 ~ midline_theta + time` | coefficient ≠ 0, two-sided |
 | **G3** | Med-EEG's strongest result: the ratio works differently in experts | `q1 ~ ratio * group + ratio * sex + time`, random ratio slope per subject | `ratio:group` ≠ 0, two-sided |
 | **G4** | two numbers vs the full scalp (Med-EEG's question) | stage 3 machinery: LDA, leave-one-subject-out, MW vs MED | within-subject AUC of `[ratio, pac]`, and of A + gamma (`pre.*`, `g.gamma.*`, `g.high.*`), one-sided Wilcoxon over subjects vs A |

@@ -53,15 +53,15 @@
 
 | | ds001787 | ds008836 |
 |---|---|---|
-| gamma/theta ratio → concentration (β per SD) | **−0.077** (Holm p = 0.008) | −0.049 (p = 0.24) |
+| gamma/theta ratio → depth (β per SD) | **−0.077** (Holm p = 0.008) | −0.049 (p = 0.24) |
 | same test, Med-EEG's positional labels | −0.018 (p = 0.42) | |
 | EEGNet, without / with gamma (AUC) | 0.49 / 0.47 | |
 
-1. **Gamma tracks concentration, but the other way round.** Within a person, more gamma
-   in the 10 s before a probe goes with *lower* concentration. The muscle controls
+1. **Gamma tracks meditation depth, but the other way round.** Within a person, more gamma
+   in the 10 s before a probe goes with *shallower* meditation. The muscle controls
    don't move the effect.
 2. **Med-EEG's label bug hid it.** On positional labels the effect disappears, and a
-   fake "concentration rises over a session" appears (p = 0.003).
+   fake "depth rises over a session" appears (p = 0.003).
 3. **A second lab doesn't confirm it.** ds008836 gives the same sign, but it isn't
    significant. The two datasets don't contradict each other, but this is a lead, not
    a biomarker.

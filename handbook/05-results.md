@@ -44,7 +44,7 @@ data can support. Band power + shrinkage LDA wins.
 
 | Test | β per SD | p | Holm p |
 |---|---|---|---|
-| G1: gamma/theta ratio → Q1 (concentration) | **−0.077** | 0.002 | **0.008** |
+| G1: gamma/theta ratio → Q1 (meditation depth) | **−0.077** | 0.002 | **0.008** |
 | G1 with a random slope (audit) | −0.081 | 0.004 | |
 | G1 + temporal muscle meter | −0.077 | 0.003 | |
 | G1 with Med-EEG's positional labels | −0.018 | 0.42 | |
@@ -53,7 +53,7 @@ data can support. Band power + shrinkage LDA wins.
 | G4: A + gamma vs A, decoder | 0.599 vs 0.597 | 0.57 | 0.64 |
 | ds008836: ratio → depth | −0.049 | 0.24 | |
 
-- **More gamma goes with lower concentration,** the opposite of Med-EEG's claim.
+- **More gamma goes with shallower meditation,** the opposite of Med-EEG's claim.
   Muscle controls don't move it.
 - **The label bug hid it.** With positional labels the effect vanishes, and a fake time
   trend appears (time β = +0.070, p = 0.002).

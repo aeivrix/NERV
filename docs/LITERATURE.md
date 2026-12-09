@@ -26,7 +26,7 @@ docs support; where we haven't read the full text, it says so.
 | Paper | Set-up | Note |
 |---|---|---|
 | Dadhich et al. 2024, *Healthcare Analytics* 5, [doi:10.1016/j.health.2023.100286](https://doi.org/10.1016/j.health.2023.100286) | Wavelet sub-band statistics + ensemble trees; "detect MW subjects", 10-fold CV, 92.4% accuracy (abstract) | The abstract doesn't name the dataset or say whether folds split by person. Splits that put one person in both train and test inflate accuracy. Full text still to check. PLAN.md cited this DOI as "Islam & Tabassum"; that was wrong |
-| Singh et al. 2026, *Acadlore Trans AI Mach Learn* 5, [doi:10.56578/ataiml050401](https://doi.org/10.56578/ataiml050401) | NeuroState: comparing EEG classifiers for meditative state (title) | PLAN.md lists it among ds001787 expert-vs-novice papers |
+| Singh et al. 2026, *Acadlore Trans AI Mach Learn* 5, [doi:10.56578/ataiml050401](https://doi.org/10.56578/ataiml050401) | **ds001787, expert vs novice** (full text read). 13,069 non-overlapping 5 s epochs; Morlet scalograms into PCA + SVM/RF and a squeeze-and-excitation ResNet. Stratified 67/33 split **at the epoch level** (seed 42). Accuracy: ResNet 98.3%, SVM 88.6%, RF 81.7% | The authors say epochs from one participant can sit in both train and test, so the results aren't subject-independent, and they suggest grouped splits. With 24 people, the test set mostly asks "have I seen this person?". Our expertise test shows how easily person traits pass as expertise here (EEG decodes sex at 0.92). Labels are group, not probe ratings |
 
 ## 4. Methods we rely on
 

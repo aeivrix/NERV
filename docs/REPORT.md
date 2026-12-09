@@ -61,7 +61,7 @@
    in the 10 s before a probe goes with *shallower* meditation. The muscle controls
    don't move the effect.
 2. **Med-EEG's label bug hid it.** On positional labels the effect disappears, and a
-   fake "depth rises over a session" appears (p = 0.003).
+   fake "depth rises over a session" appears (p = 0.002).
 3. **A second lab doesn't confirm it.** ds008836 gives the same sign, but it isn't
    significant. The two datasets don't contradict each other, but this is a lead, not
    a biomarker.

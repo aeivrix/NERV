@@ -22,7 +22,7 @@ shuffles each person's labels against those fixed scores (1,000 times).
 | train → test | within-person AUC | 95% CI | p |
 |---|---|---|---|
 | ds001787 → ds008836 | **0.578** | 0.495–0.663 | **0.031** |
-| ds008836 → ds001787 | 0.503 | 0.434–0.570 | 0.49 |
+| ds008836 → ds001787 | 0.503 | 0.434–0.570 | 0.48 |
 | ds008836 on its own (stage 6) | 0.54 | | 0.26 |
 
 - **The pre-probe signal transfers to a second lab.** It scores better there than
